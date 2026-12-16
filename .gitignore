@@ -1,0 +1,10 @@
+node_modules
+dist
+.env.local
+public/sync.config.php
+public/cms-sync/bundle.json
+public/cms-sync/*.json
+public/cms-sync/.media-hashes.json
+public/cms-sync/media/*
+!public/cms-sync/.gitkeep
+!public/cms-sync/media/.gitkeep

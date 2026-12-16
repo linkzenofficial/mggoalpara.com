@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve sync.php, nv-cms-client.js, and /cms-sync/* directly
+  RewriteRule ^sync\.php$ - [L]
+  RewriteRule ^nv-cms-client\.js$ - [L]
+  RewriteRule ^cms-sync(/.*)?$ - [L]
+
+  # SPA fallback for React Router routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>

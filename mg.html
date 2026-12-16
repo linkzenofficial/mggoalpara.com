@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Super 30 - NEET & JEE Coaching Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Modern Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ffc107;
+            --light: #f8f9fa;
+            --dark: #1f2937;
+            --text-muted: #6b7280;
+            --success: #10b981;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 48px;
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo i { font-size: 2rem; color: var(--primary); }
+        .logo h1 { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+        .logo span { color: var(--primary); }
+        nav { display: flex; align-items: center; gap: 24px; }
+        nav ul { display: flex; list-style: none; gap: 28px; }
+        nav a { color: var(--dark); text-decoration: none; font-weight: 600; transition: var(--transition); position: relative; padding-bottom: 4px;}
+        nav a:not(.cta)::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        nav a:hover:not(.cta) { color: var(--primary); }
+        nav a:hover:not(.cta)::after { width: 100%; }
+        .cta { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: var(--white); padding: 10px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; transition: var(--transition); box-shadow: var(--shadow-md); }
+        .cta:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(106, 17, 203, 0.4); }
+        .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 20, 40, 0.7), rgba(10, 20, 40, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1770&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 200px 0 140px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before { /* Ken Burns effect element */
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1770&auto=format&fit=crop') no-repeat center center/cover;
+            animation: kenburns 20s infinite;
+            z-index: -1;
+        }
+        @keyframes kenburns {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .hero h2 { font-size: clamp(36px, 5vw, 52px); margin-bottom: 20px; font-weight: 800; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 32px; opacity: 0.9; }
+        .hero .btn-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-primary { background-color: var(--accent); color: var(--dark); }
+        .btn-primary:hover { background-color: #ffcd39; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--white); color: var(--dark); }
+
+        /* About Section */
+        .about { padding: 80px 0; background-color: var(--light); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+        .about-text h3 { font-size: 28px; margin-bottom: 24px; color: var(--primary); }
+        .about-text p { margin-bottom: 16px; color: var(--text-muted); }
+        .about-features { list-style: none; margin-top: 24px; }
+        .about-features li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+        .about-features i { color: var(--success); }
+        .about-image { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+        .about-image img { width: 100%; height: auto; display: block; transition: transform 0.5s; }
+        .about-image:hover img { transform: scale(1.05); }
+
+        /* Programs Section */
+        .programs { padding: 80px 0; }
+        .program-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .program-card { background-color: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); display: flex; flex-direction: column; }
+        .program-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .program-card img { width: 100%; height: 200px; object-fit: cover; }
+        .program-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+        .program-content h3 { color: var(--primary); margin-bottom: 12px; }
+        .program-content p { color: var(--text-muted); margin-bottom: 24px; flex-grow: 1; }
+
+        /* Results Section */
+        .results { padding: 80px 0; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); }
+        .results .section-title, .results .section-subtitle { color: var(--white); }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+        .stat-item { background: rgba(255, 255, 255, 0.1); padding: 32px; border-radius: var(--radius-lg); text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .stat-item i { font-size: 2.8rem; margin-bottom: 16px; color: var(--accent); }
+        .stat-number { font-size: 3rem; font-weight: 800; margin-bottom: 8px; }
+
+        /* Faculty Section */
+        .faculty { padding: 80px 0; background: var(--light); }
+        .faculty-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .faculty-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); text-align: center; padding: 32px; transition: var(--transition); }
+        .faculty-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08); }
+        .faculty-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 4px solid var(--primary); }
+        .faculty-card h3 { font-size: 20px; margin-bottom: 4px; }
+        .faculty-card .role { color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+        .faculty-card p { font-size: 14px; color: var(--text-muted); }
+
+        /* Testimonials Section */
+        .testimonials { padding: 80px 0; }
+        .testimonial-container { position: relative; max-width: 800px; margin: 0 auto; }
+        .testimonial-slider { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .testimonial { text-align: center; min-width: 100%; padding: 40px; }
+        .testimonial img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; border: 5px solid var(--accent); }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; font-size: 1.2rem; color: var(--text-muted); }
+        .testimonial-author { font-weight: 700; color: var(--dark); }
+        .slider-nav { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
+        .slider-nav button { background: var(--light); color: var(--dark); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; transition: var(--transition); }
+        .slider-nav button:hover { background: var(--primary); color: var(--white); }
+
+        /* Contact Section */
+        .contact { padding: 80px 0; background-color: var(--light); }
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .contact-info h3 { font-size: 28px; margin-bottom: 24px; }
+        .contact-item { display: flex; align-items: start; gap: 16px; margin-bottom: 24px; }
+        .contact-item i { font-size: 1.5rem; color: var(--primary); margin-top: 5px; }
+        .contact-form { background-color: var(--white); padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2); outline: none; }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+
+        /* Footer */
+        footer { background-color: var(--dark); color: var(--light); padding: 60px 0 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; }
+        .footer-logo span { color: var(--accent); }
+        .footer-social a { color: var(--light); background-color: rgba(255, 255, 255, 0.1); width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); margin-right: 8px; }
+        .footer-social a:hover { background-color: var(--accent); color: var(--dark); }
+        .footer-links h3 { font-size: 1.2rem; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--accent); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: #aaa; }
+
+        /* Scroll Animation Placeholders */
+        [data-aos] {
+            opacity: 0;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+        [data-aos="fade-up"] {
+            transform: translateY(30px);
+        }
+        [data-aos].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container { grid-template-columns: 1fr; }
+            .about-image { order: -1; margin-bottom: 32px; }
+            nav ul { display: none; }
+            .hamburger { display: block; }
+            nav ul.active { position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); box-shadow: var(--shadow-md); flex-direction: column; padding: 16px; gap: 0; }
+            nav ul.active li { width: 100%; }
+            nav ul.active a { display: block; padding: 12px; color: var(--dark); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>MG <span>Super 30</span></h1>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#faculty">Faculty</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="index.html" class="cta">Our School</a>
+                <button class="hamburger" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container" data-aos="fade-up">
+                <h2>Your Path to a Top Rank in NEET & JEE</h2>
+                <p>Join MG Super 30 for expert faculty, personalized mentoring, and a legacy of proven results.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn btn-primary">Enroll Now</a>
+                    <a href="#programs" class="btn btn-secondary">Explore Our Courses</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text" data-aos="fade-up">
+                        <h3>Committed to Educational Excellence</h3>
+                        <p>MG Super 30 was established to provide unparalleled education to aspiring doctors and engineers. Our unique teaching methodology focuses on building strong conceptual foundations and sharp problem-solving skills.</p>
+                        <p>We don't just teach subjects—we build confidence and nurture the future leaders of our nation.</p>
+                        <ul class="about-features">
+                            <li><i class="fas fa-check-circle"></i> Experienced Faculty from Top Institutes</li>
+                            <li><i class="fas fa-check-circle"></i> Small Batch Sizes for Personalized Attention</li>
+                            <li><i class="fas fa-check-circle"></i> Regular Performance Analysis & Feedback</li>
+                        </ul>
+                    </div>
+                    <div class="about-image" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1770&auto=format&fit=crop" alt="Students engaging in a modern classroom">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="programs" id="programs">
+            <div class="container">
+                <h2 class="section-title">Our Flagship Programs</h2>
+                <p class="section-subtitle">Structured courses designed to ensure your success in competitive exams.</p>
+                <div class="program-cards">
+                    <div class="program-card" data-aos="fade-up">
+                        <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?q=80&w=1770&auto=format&fit=crop" alt="NEET Preparation">
+                        <div class="program-content">
+                            <h3>NEET UG Coaching</h3>
+                            <p>Specialized coaching for medical entrance exams with expert faculty, comprehensive study material, and regular assessments.</p>
+                            <a href="#contact" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1607963333911-0a9056583924?q=80&w=1770&auto=format&fit=crop" alt="JEE Preparation">
+                        <div class="program-content">
+                            <h3>JEE (Main & Advanced)</h3>
+                            <p>A comprehensive program for engineering aspirants with intensive practice sessions, doubt clearing, and a competitive test series.</p>
+                            <a href="#contact" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1599422438118-2c342216542f?q=80&w=1770&auto=format&fit=crop" alt="Foundation Course">
+                        <div class="program-content">
+                            <h3>Foundation Courses (IX-X)</h3>
+                            <p>Build strong fundamentals in Science and Mathematics to gain a competitive edge for future exams like Olympiads, NTSE, NEET & JEE.</p>
+                            <a href="#contact" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty" id="faculty">
+            <div class="container">
+                <h2 class="section-title">Meet Our Expert Faculty</h2>
+                <p class="section-subtitle">Our mentors are the backbone of our success, bringing years of experience and dedication.</p>
+                <div class="faculty-cards">
+                    <div class="faculty-card" data-aos="fade-up">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Faculty member Dr. Sharma">
+                        <h3>Dr. A. K. Sharma</h3>
+                        <p class="role">Physics (15+ Yrs Exp.)</p>
+                        <p>An alumnus of IIT Delhi, known for making complex concepts simple and intuitive.</p>
+                    </div>
+                    <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Faculty member Prof. Verma">
+                        <h3>Prof. S. Verma</h3>
+                        <p class="role">Chemistry (12+ Yrs Exp.)</p>
+                        <p>Specializes in Organic Chemistry and is an expert in exam pattern analysis.</p>
+                    </div>
+                    <div class="faculty-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Faculty member Mr. Gupta">
+                        <h3>Mr. R. Gupta</h3>
+                        <p class="role">Biology (18+ Yrs Exp.)</p>
+                        <p>A passionate educator whose students consistently score high in NEET Biology.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results" id="results">
+            <div class="container">
+                <h2 class="section-title">A Legacy of Outstanding Results</h2>
+                <p class="section-subtitle">Our consistent track record speaks volumes about our teaching methodology and our students' dedication.</p>
+                <div class="stats" data-aos="fade-up">
+                    <div class="stat-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <div class="stat-number" data-target="1500">0</div>
+                        <div class="stat-text">Successful Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-medal"></i>
+                        <div class="stat-number" data-target="200">0</div>
+                        <div class="stat-text">Top 100 Ranks</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-award"></i>
+                        <div class="stat-number" data-target="95">0</div>
+                        <div class="stat-text">Success Rate (%)</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div class="stat-number" data-target="25">0</div>
+                        <div class="stat-text">Expert Faculty</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Toppers Say</h2>
+                <p class="section-subtitle">Hear directly from the students who have walked the path to success with us.</p>
+                <div class="testimonial-container" data-aos="fade-up">
+                    <div class="testimonial-slider">
+                        <div class="testimonial">
+                            <img src="https://randomuser.me/api/portraits/men/34.jpg" alt="Student Rahul Sharma">
+                            <p class="testimonial-text">"MG Super 30's faculty and their personalized attention were game-changers for my JEE Advanced preparation. The test series is the best I've ever seen."</p>
+                            <p class="testimonial-author">- Rahul Sharma, AIR 47 in JEE Advanced</p>
+                        </div>
+                        <div class="testimonial">
+                            <img src="https://randomuser.me/api/portraits/women/46.jpg" alt="Student Priya Patel">
+                            <p class="testimonial-text">"The competitive yet supportive environment at MG Super 30 helped me identify my weak areas and improve my score significantly in NEET."</p>
+                            <p class="testimonial-author">- Priya Patel, NEET Score 690/720</p>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <button id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+                        <button id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Start Your Journey Today</h2>
+                <p class="section-subtitle">Have questions or ready to enroll? Get in touch with our counseling team.</p>
+                <div class="contact-container">
+                    <div class="contact-info" data-aos="fade-up">
+                        <h3>Get In Touch</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div><h4>Address</h4><p>123 Education Lane, Knowledge City, India</p></div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div><h4>Phone</h4><p>+91 98765 43210</p></div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div><h4>Email</h4><p>info@mgsuper30.com</p></div>
+                        </div>
+                    </div>
+                    <div class="contact-form" data-aos="fade-up" data-aos-delay="100">
+                        <form id="enquiry-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Course Interested In</label>
+                                <select id="course" required>
+                                    <option value="">Select a course</option>
+                                    <option value="neet">NEET UG</option>
+                                    <option value="jee">JEE (Main & Advanced)</option>
+                                    <option value="foundation">Foundation Course</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">MG <span>Super 30</span></div>
+                    <p>Transforming dreams into reality through dedicated coaching and mentorship.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#faculty">Faculty</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><p style="color: #ccc;">+91 98765 43210</p></li>
+                        <li><p style="color: #ccc;">info@mgsuper30.com</p></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 MG Super 30. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Header Scroll Effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            // Mobile Menu Toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('nav-menu');
+            menuToggle.addEventListener('click', () => {
+                navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+                navMenu.classList.toggle('active');
+            });
+
+            // Intersection Observer for Animations
+            const animatedElements = document.querySelectorAll('[data-aos]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+            
+            // Stats Counter Animation
+            const statsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.dataset.target;
+                        let count = 0;
+                        const step = Math.ceil(target / 100);
+
+                        const timer = setInterval(() => {
+                            count += step;
+                            if (count >= target) {
+                                counter.innerText = target.toLocaleString() + (counter.nextElementSibling.innerText.includes('%') ? '%' : '+');
+                                clearInterval(timer);
+                            } else {
+                                counter.innerText = count.toLocaleString() + (counter.nextElementSibling.innerText.includes('%') ? '%' : '+');
+                            }
+                        }, 20);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.stat-number').forEach(counter => statsObserver.observe(counter));
+
+            // Testimonial Slider
+            const slider = document.querySelector('.testimonial-slider');
+            const testimonials = document.querySelectorAll('.testimonial');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let currentIndex = 0;
+
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % testimonials.length;
+                updateSlider();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+                updateSlider();
+            });
+
+            // Form Submission
+            const enquiryForm = document.getElementById('enquiry-form');
+            enquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your enquiry! We will contact you shortly.');
+                enquiryForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
